@@ -1,0 +1,14 @@
+# Render.com 원클릭 배포 설정
+# https://render.com → New → Blueprint → 이 리포 선택 → 자동 배포
+services:
+  - type: web
+    name: rights-attendance
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run seed && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000

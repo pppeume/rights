@@ -1,0 +1,14 @@
+{
+  "name": "rights-attendance",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm install && npm run seed",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "rights-attendance",
+      "onAutoForward": "openPreview",
+      "visibility": "public"
+    }
+  },
+  "postAttachCommand": "npm start"
+}

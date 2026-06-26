@@ -1,0 +1,20 @@
+{
+  "name": "rights-attendance",
+  "version": "0.1.0",
+  "description": "Attendance & working-hours compliance platform (MVP-1): dynamic-QR check-in/out, master data, attendance integrity validation, 52h/break/overtime rule engine, and admin dashboard.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4"
+  }
+}

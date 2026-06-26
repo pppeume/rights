@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>현장 QR 키오스크</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div><h1>현장 QR 출퇴근</h1><div class="sub">동적 QR · 30초마다 자동 갱신</div></div>
+    <nav><a href="/index.html">관리자</a><a href="/mobile.html">직원 모바일</a></nav>
+  </header>
+  <main class="phone">
+    <div class="field">
+      <label>현장 선택</label>
+      <select id="site"></select>
+    </div>
+    <section class="qrbox">
+      <img id="qr" alt="QR" width="280" height="280" />
+      <div class="ttl" id="ttl"></div>
+      <div class="muted" id="siteName"></div>
+    </section>
+    <p class="disclaimer">QR을 캡처해 재사용하면 거부됩니다(일회성·유효시간 제한).</p>
+  </main>
+  <script>
+    const api = (p, o) => fetch(p, o).then((r) => r.json());
+    let timer, countdown;
+    async function loadSites() {
+      const { data } = await api('/api/sites');
+      document.getElementById('site').innerHTML =
+        data.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+      refresh();
+    }
+    async function refresh() {
+      const siteId = document.getElementById('site').value;
+      const { data, ok } = await api(`/api/qr/${siteId}/issue?ttl=30`);
+      if (!ok) return;
+      document.getElementById('qr').src = data.image;
+      document.getElementById('siteName').textContent = data.site.name;
+      let left = data.ttlSeconds;
+      clearInterval(countdown);
+      countdown = setInterval(() => {
+        document.getElementById('ttl').textContent = `${left}초 후 갱신`;
+        if (--left < 0) clearInterval(countdown);
+      }, 1000);
+    }
+    document.getElementById('site').addEventListener('change', refresh);
+    loadSites();
+    timer = setInterval(refresh, 30000);
+  </script>
+</body>
+</html>

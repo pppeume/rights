@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>근태 컴플라이언스 · 관리자 대시보드</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>근태 컴플라이언스 대시보드</h1>
+      <div class="sub">주 52시간 · 휴게 · 미승인 연장근로 모니터링 (MVP-1)</div>
+    </div>
+    <nav>
+      <a href="/index.html">관리자</a>
+      <a href="/kiosk.html">현장 QR</a>
+      <a href="/mobile.html">직원 모바일</a>
+    </nav>
+  </header>
+  <main>
+    <div class="row" style="margin-bottom:16px">
+      <button class="primary" id="reanalyze">전체 재분석 (6/22~6/27)</button>
+      <span class="muted" id="status"></span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <section>
+      <h2>오늘의 위험 알림</h2>
+      <div id="risks"></div>
+    </section>
+
+    <section>
+      <h2>주 52시간 근접·초과</h2>
+      <div id="weekly"></div>
+    </section>
+
+    <section>
+      <h2>휴게 미확인</h2>
+      <div id="breaks"></div>
+    </section>
+
+    <section>
+      <h2>미승인 연장근로</h2>
+      <div id="overtime"></div>
+    </section>
+
+    <p class="disclaimer">
+      ⚠ 표시된 항목은 <strong>위반 확정이 아니라 “위험 후보 / 검토 필요”</strong> 입니다.
+      최종 판단은 담당자 확인 및 승인 절차를 따릅니다.
+    </p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
