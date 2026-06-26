@@ -41,6 +41,29 @@ npm test         # 룰 엔진 / 정합성 / QR 단위 테스트 (node --test)
 - **이근로(E001)** 정상 근무 / **박야근(E002)** 장시간 → 주 52시간 초과 ·
   미승인 연장 / **최현장(E003)** 퇴근 누락·위치 이탈·스케줄 외 출근.
 
+## 웹으로 접속하기 (공개 URL)
+
+로컬이 아니라 **브라우저 공개 URL**이 필요하면 아래 중 하나를 사용하세요.
+
+### A. GitHub Codespaces — 계정만 있으면 즉시 (추천)
+1. GitHub에서 이 리포 → **Code ▸ Codespaces ▸ Create codespace**
+2. 컨테이너가 자동으로 `npm install && npm run seed` 후 서버 기동
+3. 3000 포트가 **공개 URL**로 자동 포워딩됩니다 → 미리보기 창의 주소로 접속
+   (포트 패널에서 Visibility를 Public으로 두면 외부 공유 가능)
+
+### B. Render — 영구 공개 URL
+1. https://render.com → **New ▸ Blueprint** → 이 리포 선택
+2. `render.yaml` 자동 인식 → 배포되면 `https://rights-attendance.onrender.com` 형태의 URL 발급
+
+### C. Docker — 직접 호스팅
+```bash
+docker build -t rights-attendance .
+docker run -p 3000:3000 rights-attendance   # http://localhost:3000
+```
+
+> 이 Claude 세션 컨테이너 자체에는 외부 인그레스가 없어 공개 URL을 만들 수 없습니다.
+> 위 A/B/C 중 하나로 호스팅해야 브라우저로 접속됩니다.
+
 ## 아키텍처
 
 ```
