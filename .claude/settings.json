@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm install --no-audit --no-fund >/dev/null 2>&1 && npm run seed >/dev/null 2>&1 && echo 'rights-attendance: deps installed, demo data seeded. Run `npm start` (port 3000) or `npm test`.'"
+          }
+        ]
+      }
+    ]
+  }
+}
